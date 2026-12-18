@@ -25,8 +25,10 @@ export function PortalShell({ role, children }: PortalShellProps) {
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const navigation = role === "admin" ? adminNavigation : companyNavigation;
   const isAdmin = role === "admin";
-  const accountEmail = isAdmin ? "demo@admin.com" : "demo@company.com";
-  const accountTitle = "Super Admin";
+  const isCrmSuperAdmin = pathname.startsWith("/c/");
+  const isPlatformAdmin = isAdmin || isCrmSuperAdmin;
+  const accountEmail = isPlatformAdmin ? "demo@admin.com" : "demo@company.com";
+  const accountTitle = isPlatformAdmin ? "Super Admin" : "Company Admin";
 
   function signOut() {
     router.push("/login");
@@ -53,9 +55,9 @@ export function PortalShell({ role, children }: PortalShellProps) {
               <span className="brand-mark">{isAdmin ? "J" : "A"}</span>
               <span>{isAdmin ? "Jini CRM" : "Admin Panel"}</span>
             </Link>
-            <span className="product-tag">{isAdmin ? "SAAS" : "COMPANY"}</span>
+            <span className="product-tag">{isPlatformAdmin ? "ADMIN" : "COMPANY"}</span>
           </div>
-          {!isAdmin && (
+          {!isPlatformAdmin && (
             <div className="workspace-menu-wrap">
               <button
                 className="workspace-picker"
@@ -106,7 +108,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
             ))}
           </nav>
           <div className="sidebar-bottom">
-            {!isAdmin && (
+            {!isPlatformAdmin && (
               <div className="plan-status">
                 <div><span>Plan usage</span><b>68%</b></div>
                 <div className="progress"><i /></div>
@@ -195,7 +197,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
               <span className="top-avatar">S</span>
               <span>
                 <b>{accountTitle}</b>
-                <small>{isAdmin ? "Platform account" : "Company account"}</small>
+                <small>{isPlatformAdmin ? "Platform account" : "Company account"}</small>
               </span>
               <span className="chevron">⌄</span>
             </button>
