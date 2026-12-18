@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -11,7 +12,7 @@ const groups = [
   { label: "MANAGEMENT", items: [["Reports","/dealership/reports","▥"],["Audit log","/dealership/audit-logs","◷"],["Settings","/dealership/settings","⚙"]] },
 ] as const;
 
-export function PortalShell({ children, portal = "dealership" }: { children: React.ReactNode; portal?: "dealership" | "saas-admin" }) {
+function PortalShellContent({ children, portal = "dealership" }: { children: React.ReactNode; portal?: "dealership" | "saas-admin" }) {
   const pathname = usePathname();
   const isAdmin = portal === "saas-admin";
   const adminGroups = [
@@ -41,4 +42,13 @@ export function PortalShell({ children, portal = "dealership" }: { children: Rea
       <main className="mx-auto max-w-[1500px] p-5 sm:p-8">{children}</main>
     </div>
   </div>;
+}
+
+
+export function PortalShell(props: { children: React.ReactNode; portal?: "dealership" | "saas-admin" }) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50" aria-busy="true" />}>
+      <PortalShellContent {...props} />
+    </Suspense>
+  );
 }
