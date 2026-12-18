@@ -26,7 +26,7 @@ export function LoginPage() {
       setResetSent(true);
       return;
     }
-    router.push(role === "admin" ? "/saas-admin/dashboard" : "/dealership/dashboard");
+    router.push(role === "admin" ? "/c/test/panel/dashboard" : "/dealership/dashboard");
   }
 
   return (
