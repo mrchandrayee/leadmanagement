@@ -1,7 +1,7 @@
 # Source inspection workflow
 
-The public AI Website Cloner repository describes a map → observe → build → compare process and uses Next.js App Router, TypeScript, Tailwind CSS v4 and responsive inspection. This project follows that general methodology while retaining its own Saarathi Motors brand and authored UI.
+The public AI Website Cloner template describes a map → observe → build → compare workflow and uses Next.js App Router, TypeScript, Tailwind CSS v4 and responsive inspection. This project adopts that general methodology with independently authored Saarathi Motors UI.
 
-The live Company portal sidebar was read from the connected browser session. The supplied screenshots were used to ground the admin companies list and dashboard appearance. The Super Admin live login was not reauthenticated in this work session; its pages are mapped from user-provided screenshots and existing prototype route inventory.
+The live Company portal sidebar was read from the connected browser. Supplied screenshots grounded the Super Admin dashboard and Companies page. The Super Admin login was not independently reopened in this session; its inventory was cross-referenced from screenshots and existing prototype routes.
 
-Check relevant site terms and CodeCanyon/Jini licence before reproducing assets or distributing code. Do not copy proprietary source, protected icons, branding or images without rights.
+Review CodeCanyon/Jini licensing before reusing assets. Do not copy proprietary source, protected logos, images or brand copy without rights.
