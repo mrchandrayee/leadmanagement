@@ -1,5 +1,2 @@
-import { LoginPage } from "@/components/login-page";
-
-export default function Login() {
-  return <LoginPage />;
-}
+import { redirect } from "next/navigation";
+export default function Login() { redirect("/dealership/login"); }
