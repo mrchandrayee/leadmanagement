@@ -14,6 +14,7 @@ import { LocalSettingsForm, UpdateCheckButton } from "./local-settings-form";
 import { PageHeader } from "./page-header";
 import { PipelineBoard } from "./pipeline-board";
 import { ReportsView } from "./reports-view";
+import { CampaignsPrototype } from "./campaigns-prototype";
 
 type DemoRow = Record<string, string | number>;
 type Column = TableColumn<DemoRow>;
@@ -200,26 +201,7 @@ function SettingsPage({ slug }: { slug: string[] }) {
 
 function CompanyContent({ slug }: { slug: string[] }) {
   if (slug[0] === "dashboard") return <CompanyDashboard />;
-  if (slug[0] === "campaigns" && slug[1] === "create") {
-    return <><PageHeader title="Create Campaign" description="Set campaign rules and assign agents" action={<Link className="button button-quiet" href={`${companyBase}/campaigns`}>← Back to Campaigns</Link>} /><CampaignFormPage /></>;
-  }
-  if (slug[0] === "campaigns" && slug[1]) {
-    const campaign = campaigns.find((entry) => String(entry.id) === slug[1]) ?? campaigns[0];
-    if (slug[2] === "edit") {
-      return <><PageHeader title="Edit Campaign" description="Update campaign information and assignment." /><CampaignFormPage /></>;
-    }
-    if (slug[2] === "leads") {
-      return <ListPage title={`${campaign.name} — Leads`} description="Leads assigned to this campaign." rows={leads.map((lead) => ({ name: lead.name, phone: lead.phone, stage: lead.stage, assigned: lead.assignee, updated: lead.updated }))} columns={[{ key: "name", label: "Lead name" }, { key: "phone", label: "Phone" }, { key: "stage", label: "Status" }, { key: "assigned", label: "Assigned to" }, { key: "updated", label: "Last activity" }]} />;
-    }
-    return (
-      <>
-        <PageHeader title={campaign.name} description={`${campaign.type} campaign · Created ${campaign.created}`} action={<><Link className="button button-quiet" href={`${companyBase}/campaigns/${campaign.id}/edit`}>Edit campaign</Link><Link className="button button-primary" href={`${companyBase}/campaigns/${campaign.id}/leads`}>View leads</Link></>} />
-        <div className="stats-grid">{[["Total leads", campaign.total], ["Open leads", campaign.open], ["Closed leads", campaign.closed], ["Status", campaign.status]].map(([label, value]) => <div className="stat-card" key={label}><span>{label}</span><strong>{value}</strong><small>{label === "Status" ? "Current status" : "Campaign summary"}</small></div>)}</div>
-        <section className="panel dashboard-gap-top"><div className="panel-heading"><div><h2>Campaign settings</h2><p>Configuration and assigned team members</p></div><span className="status-pill success">{campaign.status}</span></div><div className="settings-aside"><div className="overview-line"><span>Campaign type</span><b>{campaign.type}</b></div><div className="overview-line"><span>Priority</span><b>{campaign.priority}</b></div><div className="overview-line"><span>Team leader</span><b>{campaign.manager}</b></div><div className="overview-line"><span>Distribution</span><b>Equal per agent</b></div></div></section>
-      </>
-    );
-  }
-  if (slug[0] === "campaigns") return <CampaignsPage />;
+  if (slug[0] === "campaigns") return <CampaignsPrototype slug={slug} />;
   if (slug[0] === "leads") return <UploadLeadsPage />;
   if (slug[0] === "pipelines") return <PipelineBoard />;
   if (slug[0] === "reports" || slug[0] === "lead-disposal-reports") return <ReportPage slug={slug} />;
