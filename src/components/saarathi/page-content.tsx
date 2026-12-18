@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { demoBookings, demoCustomers, demoDocuments, demoInsurance, demoLoans, demoPayments } from "@/lib/saarathi/demo-data";
-import { evaluateDeliveryGate } from "@/lib/saarathi/workflow";
+import { demoBookings, demoCustomers, demoDocuments, demoInsurance, demoLoans, demoPayments } from "@/src/lib/saarathi/demo-data";
+import { evaluateDeliveryGate } from "@/src/lib/saarathi/workflow";
 import { MetricCard } from "./metric-card";
 import { PageHeader } from "./page-header";
 import { StatusBadge } from "./status-badge";
